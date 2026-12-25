@@ -151,6 +151,10 @@ svg.t{height:min(40svh,380px)}
 .tk.used{filter:drop-shadow(0 6px 14px rgba(0,0,0,.4)) saturate(.7)}
 footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+section.tree,#letterSec{overflow-y:auto;align-items:flex-start}
+section.tree .wrap,#letterSec .wrap{margin:auto}
+svg.t{height:min(36svh,360px)}
+.card p{font-size:1.08rem;line-height:1.45}
 </style>
 </head>
 <body>
@@ -232,7 +236,7 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   <div class="lock" id="lock" data-t="lockText"></div>
   <div id="open">
     <div class="letter">
-      <p><span data-t="letterHi"></span> <span contenteditable="true" spellcheck="false" id="n2"></span>,</p>
+      <p><span data-t="letterHi"></span> <span contenteditable="true" spellcheck="false" id="n2"></span>.</p>
       <p contenteditable="true" spellcheck="false" style="border:0" data-t="letter1"></p>
       <p contenteditable="true" spellcheck="false" style="border:0" data-t="letter2"></p>
       <p class="ttd"><span data-t="signoff"></span><br><span contenteditable="true" spellcheck="false" id="n3"></span></p>
@@ -309,8 +313,8 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
      Use <br> for a line break. Keep the quotes and commas.
      Keep exactly 6 ornaments. {n} in "progress" is the counter. */
   var TEXT={
-    toName:"(your bf/gf name)",
-    fromName:"Warm regards, @Gaanggers",
+    toName:"my lovely e-xmas",
+    fromName:"Warm regards",
     wish:"Okay, I made you a little something.<br>Hope you like it.",
     frostHint:"Go on, wipe it off",
     skipBtn:"✦",
@@ -322,25 +326,25 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
     allLit:"All lit",
     toLetterBtn:"Open the letter",
     lockText:"There’s a letter in here for you. Light up all the ornaments first.",
-    letterHi:"Hey",
-    letter1:"So. I’m bad at big speeches, so I’ll keep it short. This year was a lot, but the best parts were mostly just regular days with you. Funny how that works.",
-    letter2:"All I want for Christmas is a lazy morning next to you, coffee in hand, telling the same stories you’ve heard a hundred times. Love you lots. Merry Christmas.",
+    letterHi:"Merry Christmas",
+    letter1:"I’m really grateful that you were once such a special part of my life. Even though things are different now, I’ll always cherish the memories we made. I genuinely hope this Christmas brings you happiness, warmth, and all the beautiful things you deserve.",
+    letter2:"For the upcoming year, I hope we can stay close, keep things good between us, and maybe, just maybe, find our way back to each other someday. Whatever happens, I’m still wishing the best for you. Take care of yourself, always. You’ll always mean a little more to me than you know. 🎄",
     signoff:"XOXO,",
     toGiftBtn:"Wait, there’s more",
     giftHint:"Got you a little something. Hold the ribbon till it comes undone.",
     globeHint:"It’s a snow globe! Shake it, then tap it for some Christmas music. Tap again to stop.",
     ornaments:[
-      ["The beginning","Honestly? I think I was done for the first time you laughed with your whole face. I’ve been trying to get that laugh out of you ever since."],
-      ["Patience","Thanks for putting up with me on my off days. You never made me feel like too much."],
-      ["That first long talk","We talked for hours and it felt like ten minutes. I think I kinda knew right then."],
-      ["Little things","It’s the tiny stuff. Like when you say “take care” and I just carry it around all day."],
-      ["Home","When everything’s too much, you’re where I want to be. That’s it, that’s the whole thing."],
-      ["Next year","No big plans needed. I just want next year to have you in it. Wherever."]
+      ["Once Upon a December", "You were once my favorite part of December, and I’ll always be grateful for the memories we made. I hope this Christmas is as beautiful as the moments we once shared."],
+      ["Winter Memories", "Some memories may belong to the past, but their warmth never truly disappears. Thank you for being a part of my story. I hope your Christmas is filled with love and happiness."],
+      ["A Wish for You", "If there’s one thing I could wish for you this Christmas, it would be a heart full of peace, a life full of joy, and people who cherish you the way you deserve."],
+      ["To Someone Dear", "No matter how much time passes or how different things become, I’m genuinely grateful to have known you. Merry Christmas, and may life always give you something beautiful to look forward to."],
+      ["A Soft Goodbye", "We may have become memories to each other, but I hope those memories remain gentle. Wishing you a Christmas filled with warmth, happiness, and a love that makes you feel at home."],
+      ["Maybe Next Year / Someday", "My wish for next year is for us to stay on good terms, keep a little warmth between us, and maybe, just maybe, find our way back to each other someday."]
     ]
   };
   /* ================= end of editable words ================= */
   document.querySelectorAll("[data-t]").forEach(function(e){e.innerHTML=TEXT[e.getAttribute("data-t")]});
-  $("n1").textContent=TEXT.toName;$("n2").textContent=TEXT.toName;$("n3").textContent=TEXT.fromName;
+  $("n1").textContent=TEXT.toName;$("n2").textContent="mbuy";$("n3").textContent=TEXT.fromName;
   $("prog").textContent=TEXT.progress.replace("{n}",0);
   $("yr").textContent=new Date().getFullYear();
   var ST=[document.querySelector(".hero"),document.querySelector("section.tree"),$("letterSec")];
@@ -353,7 +357,6 @@ footer{text-align:center;color:var(--mute);font-size:1rem;padding-bottom:50px}
   
   ids.forEach(function(id){var el=$(id);if(sv[id])el.textContent=sv[id];
     el.addEventListener("input",function(){
-      if(id==="n1")$("n2").textContent=el.textContent;if(id==="n2")$("n1").textContent=el.textContent;
       var o={};ids.forEach(function(k){o[k]=$(k).textContent});});});
 
   /* salju + konfeti */
